@@ -53,8 +53,8 @@
       nix-gc = "sudo nix-collect-garbage -d";
       nix-clean = "sudo nix-collect-garbage --delete-older-than 7d";
 
-      ls = "eza -i";
-      ll = "eza -i -l";
+      ls = "eza --icons";
+      ll = "eza --icons -l";
       grep = "grep --color=auto";
       cat = "bat";
     };
@@ -69,6 +69,6 @@
     fd
     tldr
     bottom
-    xclip
+    wl-clipboard
   ];
 }

@@ -1,4 +1,7 @@
 { pkgs, ... }:
+let
+  ninaServerID = (builtins.fromJSON (builtins.readFile ../../../secrets/ssh.json)).ninaServer;
+in
 {
   home.packages = with pkgs; [
     cloudflared
@@ -20,13 +23,13 @@
       };
 
       "nina-server" = {
-        hostname = "ssh.kitty.dev.br";
-        user = "bombardelli";
-        port = 22;
+        hostname = ninaServerID.hostname;
+        user = ninaServerID.user;
+        port = ninaServerID.port;
 
         proxyCommand = "${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h";
 
-        identityFile = "~/.ssh/id_nina_server";
+        identityFile = ninaServerID.identityFilePath;
 
         StrictHostKeyChecking = "accept-new";
       };

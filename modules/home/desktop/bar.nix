@@ -1,4 +1,9 @@
 { config, pkgs, ... }:
+
+let
+  citySecrets = builtins.fromJSON (builtins.readFile ../../../secrets/location.json);
+
+in
 {
   programs.waybar = {
     enable = true;
@@ -18,6 +23,7 @@
       modules-right = [
         "cpu"
         "memory"
+        "custom/weather"
         "pulseaudio"
         "network"
         "bluetooth"
@@ -169,6 +175,14 @@
         tooltip = false;
         on-click = "niri msg action quit";
       };
+
+      "custom/weather" = {
+        format = "{}";
+        tooltip = true;
+        interval = 3600;
+        return-type = "json";
+        exec = ''wttrbar --location "${citySecrets.city}" --custom-indicator "{ICON} {temp_C}°C"'';
+      };
     };
 
     style = ''
@@ -229,7 +243,7 @@
       }
 
       /* ── Hardware modules ── */
-      #pulseaudio, #network, #bluetooth, #battery #memory #cpu {
+      #pulseaudio, #network, #bluetooth, #battery #memory #cpu #custom-weather {
         padding: 0 10px;
         color: @base05;
       }
@@ -289,6 +303,13 @@
         -gtk-icon-effect: highlight;
       }
 
+      /* --- Weather button --- */
+
+      #custom-weather {
+        font-family: "JetBrains Mono Nerd Font";
+        padding: 0 16px;
+      }
+
       /* ── Logout button ── */
       #custom-logout {
         padding: 0 12px;
@@ -312,5 +333,6 @@
     pavucontrol
     networkmanagerapplet
     blueman
+    wttrbar
   ];
 }

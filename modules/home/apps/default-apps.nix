@@ -5,6 +5,8 @@
     gnome-text-editor
     evince
     playerctl
+
+    obsidian
   ];
 
   home.sessionVariables = {
