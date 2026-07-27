@@ -1,6 +1,11 @@
-{ ... }:
+{ pkgs, ... }:
 {
   nixpkgs.config.allowUnfree = true;
+
+  environment.systemPackages = [
+    pkgs.git
+    pkgs.man-pages
+  ];
 
   nix.settings = {
     experimental-features = [
@@ -9,6 +14,8 @@
     ];
     auto-optimise-store = true;
   };
+
+  programs.nix-index.enable = true;
 
   nix.gc = {
     automatic = true;

@@ -1,4 +1,7 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
+let
+  niri = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.niri-stable;
+in
 {
   programs.swaylock.enable = true;
 
@@ -10,12 +13,17 @@
         command = "${pkgs.swaylock}/bin/swaylock -f";
       }
       {
-        timeout = 600;
+        timeout = 360;
+        command = "${niri}/bin/niri msg action power-off-monitors";
+        resumeCommand = "${niri}/bin/niri msg action power-on-monitors";
+      }
+      {
+        timeout = 1800;
         command = "systemctl suspend";
       }
     ];
     events = {
-      "before-sleep" = "${pkgs.swaylock}/bin/swaylock -f";
+      "before-sleep" = "${pkgs.swaylock}/bin/swaylock -f -c 000000";
     };
   };
 

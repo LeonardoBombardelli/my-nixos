@@ -22,7 +22,6 @@
       theme = "bureau";
       plugins = [
         "git"
-        "docker"
         "extract"
         "zoxide"
         "colored-man-pages"
@@ -46,17 +45,22 @@
     };
 
     shellAliases = {
-      nrs = "sudo nixos-rebuild switch --flake path:.#haruspex";
-      nrt = "sudo nixos-rebuild test --flake path:.#haruspex";
+      nrs = "doas nixos-rebuild switch --flake path:.#haruspex";
+      nrt = "doas nixos-rebuild test --flake path:.#haruspex";
       nrb = "nixos-rebuild build --flake path:.#haruspex";
       flake-update = "nix flake update";
-      nix-gc = "sudo nix-collect-garbage -d";
-      nix-clean = "sudo nix-collect-garbage --delete-older-than 7d";
+      nix-gc = "doas nix-collect-garbage -d";
+      nix-clean = "doas nix-collect-garbage --delete-older-than 7d";
 
-      ls = "eza --icons";
-      ll = "eza --icons -l";
+      ls = "eza --icons auto";
+      ll = "eza --icons auto -l";
       grep = "grep --color=auto";
       cat = "bat";
+
+      audsearch = "ausearch --format text";
+      audkeys = "auditctl -l";
+      audsum = "aureport --summary";
+      audtoday = "ausearch -ts today --format text";
     };
   };
 
@@ -70,5 +74,7 @@
     tldr
     bottom
     wl-clipboard
+    audit
+    nix-index
   ];
 }

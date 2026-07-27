@@ -1,6 +1,6 @@
 { ... }:
 {
   imports = [
-    ./screen_brightness.nix
+    ./restic.nix
   ];
 }

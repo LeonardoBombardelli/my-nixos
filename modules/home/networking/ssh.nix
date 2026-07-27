@@ -27,7 +27,7 @@ in
         user = ninaServerID.user;
         port = ninaServerID.port;
 
-        proxyCommand = "${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h";
+        proxyCommand = "cloudflared access ssh --hostname %h";
 
         identityFile = ninaServerID.identityFilePath;
 

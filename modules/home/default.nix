@@ -9,6 +9,6 @@
     ./media/default.nix
     ./networking/default.nix
     ./terminal/default.nix
-    ./periphericals/defaults.nix
+    ./peripheral/defaults.nix
   ];
 }

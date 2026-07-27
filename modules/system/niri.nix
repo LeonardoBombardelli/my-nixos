@@ -1,4 +1,8 @@
-{ ... }:
+{ pkgs, ... }:
 {
-  programs.niri.enable = true;
+  environment.systemPackages = [ pkgs.xwayland-satellite ];
+
+  programs.niri = {
+    enable = true;
+  };
 }

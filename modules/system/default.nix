@@ -14,5 +14,14 @@
     ./stylix.nix
     ./users.nix
     ./nvidia_notebook.nix
+    ./steam.nix
+    ./podman.nix
+    ./tailscale.nix
+    ./sysctl-hardening.nix
+    ./coredump.nix
+    ./auditd.nix
+    ./doas.nix
+    ./apparmor.nix
+    ./backups
   ];
 }
