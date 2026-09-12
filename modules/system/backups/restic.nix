@@ -1,15 +1,11 @@
-{ ... }:
+{ config, ... }:
 {
   services.restic.backups.haruspex = {
     paths = [
       "/home/lbbombardelli"
-      "/home/lbbombardelli/nixos/secrets"
     ];
 
     exclude = [
-      "/home/lbbombardelli/nixos/.git"
-      "/home/lbbombardelli/nixos/secrets/restic-repository"
-      "/home/lbbombardelli/nixos/secrets/restic-password"
       "/home/lbbombardelli/.cache"
       "/home/lbbombardelli/.local/share/Trash"
       "/home/lbbombardelli/.npm"
@@ -18,8 +14,8 @@
       "/home/lbbombardelli/.local/share/Steam"
     ];
 
-    repositoryFile = toString ../../secrets/restic-repository;
-    passwordFile = toString ../../secrets/restic-password;
+    repositoryFile = config.age.secrets.restic-repository.path;
+    passwordFile = config.age.secrets.restic-password.path;
 
     initialize = true;
 

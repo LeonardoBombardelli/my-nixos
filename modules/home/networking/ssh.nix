@@ -1,6 +1,6 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 let
-  ninaServerID = (builtins.fromJSON (builtins.readFile ../../../secrets/ssh.json)).ninaServer;
+  ninaServerID = (builtins.fromJSON (builtins.readFile "${inputs.private}/ssh.json")).ninaServer;
 in
 {
   home.packages = with pkgs; [

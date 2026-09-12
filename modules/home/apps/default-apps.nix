@@ -7,7 +7,6 @@
     playerctl
 
     obsidian
-    zathura
     davfs2
     zotero
   ];

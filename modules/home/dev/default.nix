@@ -3,7 +3,7 @@
   imports = [
     ./vcs.nix
     ./zed.nix
-    ./opencode.nix
+    ./claude-code.nix
     ./nvim.nix
   ];
 }

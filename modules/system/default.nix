@@ -10,6 +10,7 @@
     ./power.nix
     ./xdg-portals.nix
     ./greetd.nix
+    ./fprintd.nix
     ./fonts.nix
     ./stylix.nix
     ./users.nix
@@ -22,6 +23,7 @@
     ./auditd.nix
     ./doas.nix
     ./apparmor.nix
+    ./secrets.nix
     ./backups
   ];
 }

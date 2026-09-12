@@ -30,7 +30,7 @@
     enable = true;
     options = {
       dbus-service = true;
-      synctex-editor-command = "zed --reuse-window +%{line} %{input}";
+      synctex-editor-command = "zeditor --reuse-window +%{line} %{input}";
     };
   };
 }

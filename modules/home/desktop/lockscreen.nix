@@ -26,14 +26,4 @@ in
       "before-sleep" = "${pkgs.swaylock}/bin/swaylock -f -c 000000";
     };
   };
-
-  programs.niri.settings = {
-    spawn-at-startup = [
-      { argv = [ "swayidle" ]; }
-    ];
-  };
-
-  home.packages = with pkgs; [
-    fprintd
-  ];
 }

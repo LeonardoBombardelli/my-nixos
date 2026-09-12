@@ -2,6 +2,8 @@
 {
   security.audit.enable = true;
 
+  security.audit.backlogLimit = 8192;
+
   security.audit.rules = [
     "-w /etc/passwd -p wa -k identity"
     "-w /etc/shadow -p wa -k identity"

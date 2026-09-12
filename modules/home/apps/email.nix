@@ -1,7 +1,7 @@
-{ ... }:
+{ inputs, ... }:
 
 let
-  emailSecrets = builtins.fromJSON (builtins.readFile ../../../secrets/email.json);
+  emailSecrets = builtins.fromJSON (builtins.readFile "${inputs.private}/email.json");
 
   personal = emailSecrets.personal;
 

@@ -23,10 +23,8 @@
       plugins = [
         "git"
         "extract"
-        "zoxide"
         "colored-man-pages"
         "command-not-found"
-        "fzf"
         "jj"
         "python"
       ];
@@ -35,19 +33,15 @@
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
-    initContent = ''
-      eval "$(zoxide init zsh --cmd cd)"
-    '';
-
     sessionVariables = {
       EDITOR = "nano";
       BROWSER = "firefox";
     };
 
     shellAliases = {
-      nrs = "doas nixos-rebuild switch --flake path:.#haruspex";
-      nrt = "doas nixos-rebuild test --flake path:.#haruspex";
-      nrb = "nixos-rebuild build --flake path:.#haruspex";
+      nrs = "nixos-rebuild switch --flake .#haruspex --elevate run0";
+      nrt = "nixos-rebuild test --flake .#haruspex --elevate run0";
+      nrb = "nixos-rebuild build --flake .#haruspex";
       flake-update = "nix flake update";
       nix-gc = "doas nix-collect-garbage -d";
       nix-clean = "doas nix-collect-garbage --delete-older-than 7d";
@@ -64,11 +58,20 @@
     };
   };
 
+  programs.zoxide = {
+    enable = true;
+    enableZshIntegration = true;
+    options = [ "--cmd cd" ];
+  };
+
+  programs.fzf = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
   home.packages = with pkgs; [
     bat
     eza
-    zoxide
-    fzf
     ripgrep
     fd
     tldr

@@ -1,20 +1,17 @@
 { pkgs, ... }:
 {
-  users.groups.davfs2 = { };
-
-  users.users.davfs2 = {
-    isSystemUser = true;
-    group = "davfs2";
-  };
-
   users.users.lbbombardelli = {
     isNormalUser = true;
+    description = "Leonardo Bombardelli";
     shell = pkgs.zsh;
     extraGroups = [
-      "network"
+      "networkmanager"
+      "wheel"
       "davfs2"
     ];
   };
 
   programs.zsh.enable = true;
+
+  services.davfs2.enable = true;
 }

@@ -33,15 +33,6 @@
 
   console.keyMap = "br-abnt2";
 
-  users.users."lbbombardelli" = {
-    isNormalUser = true;
-    description = "Leonardo Bombardelli";
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-    ];
-  };
-
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;

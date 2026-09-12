@@ -8,7 +8,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     niri = {
-      url = "github:sodiboo/niri-flake";
+      url = "github:epireyn/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     stylix = {
@@ -19,8 +19,16 @@
       url = "github:4evy/nixcord";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    lazyvim = {
-      url = "github:LazyVim/starter";
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+      inputs.darwin.follows = "";
+    };
+    # Non-secret personal values (email, city, SSH host) kept out of the public repo.
+    # After editing a file there, run `nix flake update private`.
+    private = {
+      url = "path:/home/lbbombardelli/nixos-private";
       flake = false;
     };
   };
@@ -37,15 +45,17 @@
       hostname = "haruspex";
     in
     {
+      formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
+
       nixosConfigurations.${hostname} = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = { inherit inputs; };
 
         modules = [
           ./hosts/${hostname}/configuration.nix
-          ./modules/system
 
           inputs.stylix.nixosModules.stylix
+          inputs.agenix.nixosModules.default
 
           home-manager.nixosModules.home-manager
           {

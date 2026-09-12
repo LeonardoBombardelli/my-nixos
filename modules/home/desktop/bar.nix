@@ -1,12 +1,13 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 let
-  citySecrets = builtins.fromJSON (builtins.readFile ../../../secrets/location.json);
+  citySecrets = builtins.fromJSON (builtins.readFile "${inputs.private}/location.json");
 
 in
 {
   programs.waybar = {
     enable = true;
+    systemd.enable = true;
 
     settings.mainBar = {
       layer = "top";
@@ -59,7 +60,7 @@ in
         format-alt = "{load} ";
         tooltip = true;
         tooltip-format = "CPU: {usage}%\nFreq: {avgFrequency} GHz\nLoad: {load}";
-        on-click = "foot btm";
+        on-click = "alacritty -e btm";
       };
 
       memory = {
@@ -68,7 +69,7 @@ in
         format-alt = "{percentage}% ";
         tooltip = true;
         tooltip-format = "Used: {used} GiB\nAvail: {avail} GiB\nTotal: {total} GiB\nSwap: {swapPercentage}%";
-        on-click = "foot btm";
+        on-click = "alacritty -e btm";
       };
 
       clock = {
@@ -243,7 +244,7 @@ in
       }
 
       /* ── Hardware modules ── */
-      #pulseaudio, #network, #bluetooth, #battery #memory #cpu #custom-weather {
+      #pulseaudio, #network, #bluetooth, #battery, #memory, #cpu, #custom-weather {
         padding: 0 10px;
         color: @base05;
       }
@@ -321,12 +322,6 @@ in
         background: alpha(@base08, 0.15);
       }
     '';
-  };
-
-  programs.niri.settings = {
-    spawn-at-startup = [
-      { argv = [ "waybar" ]; }
-    ];
   };
 
   home.packages = with pkgs; [

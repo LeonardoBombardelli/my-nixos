@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(nix-instantiate:*)",
+      "Bash(nix eval:*)",
+      "Bash(nix flake check:*)",
+      "Bash(nix flake show:*)",
+      "Bash(nix flake metadata:*)",
+      "Bash(nix build:*)",
+      "Bash(nix search:*)",
+      "Bash(nixos-rebuild dry-build:*)",
+      "Bash(nixos-rebuild build:*)",
+      "Bash(nixfmt:*)",
+      "Bash(jj status:*)",
+      "Bash(jj diff:*)",
+      "Bash(jj log:*)",
+      "Bash(jj show:*)",
+      "Bash(jj file list:*)"
+    ],
+    "deny": [
+      "Bash(nixos-rebuild *switch*)",
+      "Bash(nixos-rebuild *boot*)",
+      "Bash(nixos-rebuild *test*)",
+      "Bash(doas:*)",
+      "Bash(sudo:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git checkout:*)",
+      "Bash(git switch:*)",
+      "Bash(git reset:*)",
+      "Bash(git rebase:*)",
+      "Bash(git stash:*)",
+      "Bash(git merge:*)",
+      "Bash(git push:*)",
+      "Bash(jj git push:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // empty'); case \"$f\" in *.nix) nixfmt \"$f\" || exit 2 ;; esac"
+          }
+        ]
+      }
+    ]
+  }
+}

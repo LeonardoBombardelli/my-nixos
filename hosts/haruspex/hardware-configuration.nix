@@ -26,7 +26,7 @@
 
   swapDevices = [
     {
-      device = "/dev/nvme0n1p3";
+      device = "/dev/disk/by-partuuid/765e65c9-1f17-49c7-8b77-72a141dfaf02";
       randomEncryption.enable = true;
     }
   ];

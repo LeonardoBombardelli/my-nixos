@@ -10,10 +10,4 @@
       sort = "-time";
     };
   };
-
-  programs.niri.settings = {
-    spawn-at-startup = [
-      { argv = [ "mako" ]; }
-    ];
-  };
 }

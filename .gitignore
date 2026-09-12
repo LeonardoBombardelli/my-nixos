@@ -1,3 +1,4 @@
 secrets/*
+!secrets/*.age
+!secrets/secrets.nix
 local_context/*
-.opencode/*
