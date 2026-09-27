@@ -11,6 +11,7 @@ Detailed, machine-specific documentation lives in `local_context/` (gitignored).
 - Keep host-specific hardware and filesystem settings in the host configuration.
 - Preserve unrelated working-copy changes and inspect new files before editing.
 - Prefer the smallest focused change.
+- Only add code comments that explain something unintuitive (e.g. why a non-obvious value or ordering is needed) or a step that must be done manually (e.g. a command to run after editing). Don't comment what the code already says.
 - Use `jj` for version control. Do not run mutating `git` commands; they desync `jj`'s view of the working copy.
 - Use `doas`, not `sudo` (sudo is disabled on this system). Nothing in the validation flow needs root.
 - Do not run `nixos-rebuild switch`/`boot`/`test` unless explicitly requested.
