@@ -1,4 +1,9 @@
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 let
   citySecrets = builtins.fromJSON (builtins.readFile "${inputs.private}/location.json");
