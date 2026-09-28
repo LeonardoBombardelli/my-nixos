@@ -2,6 +2,7 @@
 {
   home.packages = with pkgs; [
     krita
+    gimp
   ];
 
   xdg.desktopEntries.krita = {
