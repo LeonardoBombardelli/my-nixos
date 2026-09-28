@@ -8,6 +8,28 @@
 let
   citySecrets = builtins.fromJSON (builtins.readFile "${inputs.private}/location.json");
 
+  # Keeps wttrbar's current conditions plus one summary line per day, dropping the hourly rows.
+  weather = pkgs.writeShellApplication {
+    name = "waybar-weather";
+    runtimeInputs = [
+      pkgs.wttrbar
+      pkgs.jq
+    ];
+    text = ''
+      wttrbar --location "$1" --custom-indicator "{ICON} {temp_C}°C" --nerd --hide-conditions |
+        jq -c '.tooltip |= (
+          split("\n") as $l
+          | ($l | index("")) as $i
+          | ($l[0:$i] | map(select(startswith("Location:") | not))) as $current
+          | [ range($i; $l | length) as $k
+              | select($l[$k] | startswith("<b>"))
+              | ($l[$k] | sub("</?b>"; ""; "g") | sub(", .*$"; "")) as $day
+              | ($l[$k + 1] | sub(" \\S+ [0-9]+%$"; "")) as $summary
+              | "<b>\($day)</b>: \($summary)" ] as $days
+          | $current + [""] + $days | join("\n"))'
+    '';
+  };
+
 in
 {
   programs.waybar = {
@@ -33,6 +55,8 @@ in
         "pulseaudio"
         "network"
         "bluetooth"
+        "custom/notifications"
+        "idle_inhibitor"
         "battery"
         "tray"
         "custom/logout"
@@ -61,8 +85,21 @@ in
 
       cpu = {
         interval = 3;
-        format = "{usage}% ";
-        format-alt = "{load} ";
+        format = "󰘚 {icon}";
+        format-icons = [
+          "▁"
+          "▂"
+          "▃"
+          "▄"
+          "▅"
+          "▆"
+          "▇"
+          "█"
+        ];
+        states = {
+          warning = 70;
+          critical = 90;
+        };
         tooltip = true;
         tooltip-format = "CPU: {usage}%\nFreq: {avgFrequency} GHz\nLoad: {load}";
         on-click = "alacritty -e btm";
@@ -70,10 +107,23 @@ in
 
       memory = {
         interval = 3;
-        format = "{used:0.1f}/{total:0.1f}GB ";
-        format-alt = "{percentage}% ";
+        format = "󰍛 {icon}";
+        format-icons = [
+          "▁"
+          "▂"
+          "▃"
+          "▄"
+          "▅"
+          "▆"
+          "▇"
+          "█"
+        ];
+        states = {
+          warning = 70;
+          critical = 90;
+        };
         tooltip = true;
-        tooltip-format = "Used: {used} GiB\nAvail: {avail} GiB\nTotal: {total} GiB\nSwap: {swapPercentage}%";
+        tooltip-format = "Memory: {percentage}%\nUsed: {used} GiB\nAvail: {avail} GiB\nTotal: {total} GiB\nSwap: {swapPercentage}%";
         on-click = "alacritty -e btm";
       };
 
@@ -104,20 +154,19 @@ in
       };
 
       pulseaudio = {
-        scroll-step = 5;
-        format = " {icon} {volume}% ";
-        format-muted = " 󰸈 Muted ";
-        format-bluetooth = " {icon} {volume}% ";
-        format-bluetooth-muted = " 󰸈 Muted  ";
+        scroll-step = 10;
+        format = "{icon} {volume}%";
+        format-muted = "󰝟 Muted";
+        format-bluetooth = "{icon} 󰂰 {volume}%";
+        format-bluetooth-muted = "󰝟 󰂰 Muted";
         format-icons = {
-          headphone = "♪";
-          hands-free = "♪";
-          headset = "♪";
-          phone = "♪";
+          headphone = "󰋋";
+          hands-free = "󰋎";
+          headset = "󰋎";
           default = [
-            "🔈"
-            "🔉"
-            "🔊"
+            "󰕿"
+            "󰖀"
+            "󰕾"
           ];
         };
         on-click = "pavucontrol";
@@ -126,25 +175,46 @@ in
       };
 
       network = {
-        format-wifi = "  {essid} ";
-        format-ethernet = "  Connected ";
-        format-linked = " {ifname} (No IP) ";
-        format-disconnected = "  Disconnected ";
-        tooltip-format-wifi = "  {essid}\nIP: {ipaddr}\nStrength: {signalStrength}%";
-        tooltip-format-ethernet = " {ifname}\nIP: {ipaddr}";
-        format-alt = " {ifname}: {ipaddr} ";
+        format-wifi = "{icon}";
+        format-ethernet = "󰈀";
+        format-linked = "󰤫";
+        format-disconnected = "󰤮";
+        format-icons = [
+          "󰤯"
+          "󰤟"
+          "󰤢"
+          "󰤥"
+          "󰤨"
+        ];
+        tooltip-format-wifi = "{essid}\nIP: {ipaddr}\nStrength: {signalStrength}%";
+        tooltip-format-ethernet = "{ifname}\nIP: {ipaddr}";
+        tooltip-format-linked = "{ifname} (no IP)";
+        tooltip-format-disconnected = "Disconnected";
         on-click = "nm-connection-editor";
       };
 
       bluetooth = {
-        format = " ";
-        format-alt = " ";
-        format-connected = " {device_alias} ";
-        format-connected-battery = " {device_alias} {device_battery_percentage}% ";
-        tooltip-format = "{controller_alias}\n{num_connections} connected";
-        tooltip-format-connected = "{controller_alias}\n{num_connections} connected\n{device_enumerate}";
-        tooltip-format-enumerate-connected = "{device_alias} — {device_address}";
+        format-on = "󰂯";
+        format-off = "󰂲";
+        format-disabled = "󰂲";
+        format-connected = "󰂱";
+        format-connected-battery = "󰂱";
+        tooltip-format = "{controller_alias}: {status}";
+        tooltip-format-connected = "{controller_alias}\n{device_enumerate}";
+        tooltip-format-enumerate-connected = "{device_alias}";
+        tooltip-format-enumerate-connected-battery = "{device_alias} — {device_battery_percentage}%";
+        on-click = "bluetoothctl show | grep -q 'Powered: yes' && bluetoothctl power off || bluetoothctl power on";
         on-click-right = "blueman-manager";
+      };
+
+      idle_inhibitor = {
+        format = "{icon}";
+        format-icons = {
+          activated = "󰅶";
+          deactivated = "󰾪";
+        };
+        tooltip-format-activated = "Staying awake: idle lock, screen-off and suspend paused";
+        tooltip-format-deactivated = "Idle lock, screen-off and suspend active";
       };
 
       battery = {
@@ -152,23 +222,37 @@ in
           warning = 30;
           critical = 15;
         };
-        format = " {icon} {capacity}% ";
-        format-charging = " ⚡ {capacity}% ";
-        format-plugged = "  {capacity}% ";
-        format-alt = " {time} {icon} ";
-        format-icons = [
-          "󰁺"
-          "󰁻"
-          "󰁼"
-          "󰁽"
-          "󰁾"
-          "󰁿"
-          "󰂀"
-          "󰂁"
-          "󰂂"
-          "󰁹"
-        ];
+        format = "{icon} {capacity}%";
+        format-plugged = "󰚥 {capacity}%";
+        format-icons = {
+          default = [
+            "󰁺"
+            "󰁻"
+            "󰁼"
+            "󰁽"
+            "󰁾"
+            "󰁿"
+            "󰂀"
+            "󰂁"
+            "󰂂"
+            "󰁹"
+          ];
+          charging = [
+            "󰢜"
+            "󰂆"
+            "󰂇"
+            "󰂈"
+            "󰢝"
+            "󰂉"
+            "󰢞"
+            "󰂊"
+            "󰂋"
+            "󰂅"
+          ];
+        };
         tooltip-format = "Charge: {capacity}%\nHealth: {health}%";
+        tooltip-format-charging = "Charge: {capacity}%\nFull in: {time}\nHealth: {health}%";
+        tooltip-format-discharging = "Charge: {capacity}%\nEmpty in: {time}\nHealth: {health}%";
       };
 
       tray = {
@@ -187,7 +271,7 @@ in
         tooltip = true;
         interval = 3600;
         return-type = "json";
-        exec = ''wttrbar --location "${citySecrets.city}" --custom-indicator "{ICON} {temp_C}°C"'';
+        exec = "${pkgs.lib.getExe weather} ${pkgs.lib.escapeShellArg citySecrets.city}";
       };
     };
 
@@ -249,9 +333,17 @@ in
       }
 
       /* ── Hardware modules ── */
-      #pulseaudio, #network, #bluetooth, #battery, #memory, #cpu, #custom-weather {
+      #pulseaudio, #network, #bluetooth, #idle_inhibitor, #battery, #memory, #cpu, #custom-weather {
         padding: 0 10px;
         color: @base05;
+      }
+
+      #cpu.warning, #memory.warning {
+        color: @base0A;
+      }
+
+      #cpu.critical, #memory.critical {
+        color: @base08;
       }
 
       #pulseaudio {
@@ -266,8 +358,20 @@ in
         color: @base08;
       }
 
+      #idle_inhibitor.activated {
+        color: @base0A;
+      }
+
       #bluetooth {
         color: @base0D;
+      }
+
+      #bluetooth.off, #bluetooth.disabled {
+        color: @base03;
+      }
+
+      #bluetooth.connected {
+        color: @base0B;
       }
 
       /* ── Battery states ── */
