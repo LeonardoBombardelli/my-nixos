@@ -8,7 +8,6 @@
 
     obsidian
     davfs2
-    zotero
   ];
 
   home.sessionVariables = {

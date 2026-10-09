@@ -22,8 +22,6 @@
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-      inputs.darwin.follows = "";
     };
     # Non-secret personal values (email, city, SSH host) kept out of the public repo.
     # After editing a file there, run `nix flake update private`.
