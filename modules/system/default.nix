@@ -19,6 +19,7 @@
     ./podman.nix
     ./tailscale.nix
     ./kismet.nix
+    ./sunshine.nix
     ./sysctl-hardening.nix
     ./coredump.nix
     ./auditd.nix

@@ -1,5 +1,7 @@
 {
   config,
+  osConfig,
+  lib,
   pkgs,
   inputs,
   ...
@@ -30,6 +32,27 @@ let
     '';
   };
 
+  sunshineUrl = "https://localhost:47990";
+  # Waybar refreshes the module when it receives SIGRTMIN+9 (see `signal` below).
+  sunshineSignal = 9;
+
+  sunshineStatus = pkgs.writeShellScript "waybar-sunshine-status" ''
+    if systemctl --user is-active --quiet sunshine; then
+      echo '{"text": "󰄙", "class": "on", "tooltip": "Sunshine on (right-click: ${sunshineUrl})"}'
+    else
+      echo '{"text": "󰞊", "class": "off", "tooltip": "Sunshine off"}'
+    fi
+  '';
+
+  sunshineToggle = pkgs.writeShellScript "waybar-sunshine-toggle" ''
+    if systemctl --user is-active --quiet sunshine; then
+      systemctl --user stop sunshine
+    else
+      systemctl --user start sunshine
+    fi
+    pkill -RTMIN+${toString sunshineSignal} waybar
+  '';
+
 in
 {
   programs.waybar = {
@@ -55,6 +78,9 @@ in
         "pulseaudio"
         "network"
         "bluetooth"
+      ]
+      ++ lib.optional osConfig.services.sunshine.enable "custom/sunshine"
+      ++ [
         "custom/notifications"
         "idle_inhibitor"
         "battery"
@@ -207,6 +233,16 @@ in
         on-click-right = "blueman-manager";
       };
 
+      "custom/sunshine" = {
+        exec = "${sunshineStatus}";
+        return-type = "json";
+        # Also polls, so starts/stops from the `sunshine-start`/`sunshine-stop` aliases show up.
+        interval = 10;
+        signal = sunshineSignal;
+        on-click = "${sunshineToggle}";
+        on-click-right = "xdg-open ${sunshineUrl}";
+      };
+
       idle_inhibitor = {
         format = "{icon}";
         format-icons = {
@@ -333,7 +369,7 @@ in
       }
 
       /* ── Hardware modules ── */
-      #pulseaudio, #network, #bluetooth, #idle_inhibitor, #battery, #memory, #cpu, #custom-weather {
+      #pulseaudio, #network, #bluetooth, #idle_inhibitor, #battery, #memory, #cpu, #custom-weather, #custom-sunshine {
         padding: 0 10px;
         color: @base05;
       }
@@ -368,6 +404,14 @@ in
 
       #bluetooth.off, #bluetooth.disabled {
         color: @base03;
+      }
+
+      #custom-sunshine.off {
+        color: @base03;
+      }
+
+      #custom-sunshine.on {
+        color: @base0B;
       }
 
       #bluetooth.connected {
