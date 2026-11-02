@@ -6,6 +6,30 @@
       layout = "br";
       # variant = "";
     };
+    input.touchpad = {
+      tap = true;
+      natural-scroll = true;
+      dwt = true;
+    };
+    input.focus-follows-mouse = { };
+    input.warp-mouse-to-focus = { };
+
+    screenshot.path = null;
+
+    window-rules = [
+      {
+        geometry-corner-radius = 10.0;
+        clip-to-geometry = true;
+      }
+      {
+        matches = [
+          { app-id = "^org\\.pulseaudio\\.pavucontrol$"; }
+          { app-id = "blueman-manager"; }
+          { app-id = "^nm-connection-editor$"; }
+        ];
+        open-floating = true;
+      }
+    ];
 
     layout = {
       gaps = 8;
@@ -21,6 +45,11 @@
       ];
       default-column-width = {
         proportion = 0.5;
+      };
+      always-center-single-column = true;
+      tab-indicator = {
+        hide-when-single-tab = true;
+        place-within-column = true;
       };
     };
 
