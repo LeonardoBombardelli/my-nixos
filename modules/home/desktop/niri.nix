@@ -47,6 +47,10 @@
         proportion = 0.5;
       };
       always-center-single-column = true;
+      struts = {
+        left = 30;
+        right = 30;
+      };
       tab-indicator = {
         hide-when-single-tab = true;
         place-within-column = true;
