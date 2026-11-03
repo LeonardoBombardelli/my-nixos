@@ -7,8 +7,5 @@
     localNetworkGameTransfers.openFirewall = false; # Open ports in the firewall for Steam Local Network Game Transfers
   };
 
-  programs.appimage.enable = true;
-  programs.appimage.binfmt = true;
-
   programs.gamemode.enable = true;
 }

@@ -48,8 +48,8 @@
       };
       always-center-single-column = true;
       struts = {
-        left = 30;
-        right = 30;
+        left = 16;
+        right = 16;
       };
       tab-indicator = {
         hide-when-single-tab = true;

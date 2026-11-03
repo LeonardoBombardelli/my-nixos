@@ -16,6 +16,7 @@
     ./users.nix
     ./nvidia_notebook.nix
     ./steam.nix
+    ./appimage.nix
     ./podman.nix
     ./tailscale.nix
     ./kismet.nix
