@@ -8,5 +8,6 @@
     ./stylix-app-personalization.nix
     ./drawing.nix
     ./reading.nix
+    ./disk-usage.nix
   ];
 }
