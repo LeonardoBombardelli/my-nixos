@@ -1,18 +1,44 @@
-{ config, ... }:
+{ config, inputs, ... }:
+let
+  storageBox = (builtins.fromJSON (builtins.readFile "${inputs.private}/ssh.json")).storageBox;
+in
 {
+  # Repository (agenix `restic-repository`): sftp:storagebox:/home/restic, shared by all hosts.
+  # Root's key: /root/.ssh/storagebox (created by hand, public half added in the Hetzner Console).
+  programs.ssh.extraConfig = ''
+    Host storagebox
+      HostName ${storageBox.hostname}
+      User ${storageBox.user}
+      Port ${toString storageBox.port}
+      IdentityFile /root/.ssh/storagebox
+      IdentitiesOnly yes
+  '';
+
+  programs.ssh.knownHosts.storagebox = {
+    hostNames = [ "[${storageBox.hostname}]:${toString storageBox.port}" ];
+    publicKey = storageBox.hostKey;
+  };
+
   services.restic.backups.haruspex = {
     paths = [
-      "/home/lbbombardelli"
+      "/home/lbbombardelli/Documents"
+      "/home/lbbombardelli/Pictures"
+      "/home/lbbombardelli/Zotero"
+      "/home/lbbombardelli/nixos"
+      "/home/lbbombardelli/nixos-private"
     ];
 
     exclude = [
-      "/home/lbbombardelli/.cache"
-      "/home/lbbombardelli/.local/share/Trash"
-      "/home/lbbombardelli/.npm"
-      "/home/lbbombardelli/.cargo"
-      "/home/lbbombardelli/.dotnet"
-      "/home/lbbombardelli/.local/share/Steam"
+      ".devenv"
+      ".direnv"
+      ".venv"
+      "node_modules"
+      "__pycache__"
+      "__marimo__"
+      ".ruff_cache"
     ];
+
+    extraBackupArgs = [ "--exclude-caches" ];
 
     repositoryFile = config.age.secrets.restic-repository.path;
     passwordFile = config.age.secrets.restic-password.path;
@@ -28,10 +54,20 @@
     pruneOpts = [
       "--keep-daily=7"
       "--keep-weekly=4"
-      "--keep-monthly=6"
-      "--keep-yearly=3"
+      "--keep-monthly=12"
     ];
 
     user = "root";
+  };
+
+  # After resume from suspend the timer fires before Wi-Fi reconnects; retry instead of skipping a day.
+  environment.shellAliases = {
+    backup-now = "doas systemctl start --no-block restic-backups-haruspex.service && journalctl -u restic-backups-haruspex.service -f --since now";
+    backup-list = "doas restic-haruspex snapshots";
+  };
+
+  systemd.services.restic-backups-haruspex.serviceConfig = {
+    Restart = "on-failure";
+    RestartSec = "5min";
   };
 }

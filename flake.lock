@@ -394,8 +394,8 @@
     "private": {
       "flake": false,
       "locked": {
-        "lastModified": 1790542936,
-        "narHash": "sha256-dWP0iouQl7Ee5MpiogTAugcfPFPKJdVDM6ZJdlgz3+c=",
+        "lastModified": 1793852382,
+        "narHash": "sha256-n1heXNbL8AhUQQC27yZkjHeABJtmhg3vpNeZXKL+bpE=",
         "path": "/home/lbbombardelli/nixos-private",
         "type": "path"
       },
