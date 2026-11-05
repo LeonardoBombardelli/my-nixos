@@ -9,5 +9,6 @@
     ./drawing.nix
     ./reading.nix
     ./disk-usage.nix
+    ./retroarch.nix
   ];
 }
