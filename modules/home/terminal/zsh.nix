@@ -51,10 +51,10 @@
       grep = "grep --color=auto";
       cat = "bat";
 
-      audsearch = "ausearch --format text";
-      audkeys = "auditctl -l";
-      audsum = "aureport --summary";
-      audtoday = "ausearch -ts today --format text";
+      audsearch = "doas ausearch --format text";
+      audkeys = "doas auditctl -l";
+      audsum = "doas aureport --summary";
+      audtoday = "doas ausearch -ts today --format text";
     };
   };
 
