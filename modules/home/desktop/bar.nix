@@ -32,6 +32,63 @@ let
     '';
   };
 
+  # Prints one JSON line every 3 s with a ▁…█ bar for network or disk throughput.
+  # Throughput has no natural 100%, so the bar steps through roughly logarithmic thresholds.
+  throughput = pkgs.writeShellApplication {
+    name = "waybar-throughput";
+    runtimeInputs = [
+      pkgs.coreutils
+      pkgs.gawk
+    ];
+    text = ''
+      mode="$1"
+      interval=3
+      bars=(▁ ▂ ▃ ▄ ▅ ▆ ▇ █)
+
+      if [[ "$mode" == net ]]; then
+        icon="󰛳"
+        labels=(Down Up)
+        # 10 KB/s … 50 MB/s
+        thresholds=(10000 100000 500000 1000000 5000000 10000000 50000000)
+        # Virtual interfaces would count the same traffic twice (Tailscale rides on Wi-Fi).
+        sample() {
+          awk 'NR > 2 { sub(/:/, " "); if ($1 !~ /^(lo|tailscale|veth|podman|br-|docker|virbr)/) { a += $2; b += $10 } }
+               END { printf "%d %d\n", a, b }' /proc/net/dev
+        }
+      else
+        icon="󰋊"
+        labels=(Read Write)
+        # 100 KB/s … 1 GB/s
+        thresholds=(100000 1000000 10000000 50000000 100000000 500000000 1000000000)
+        # Whole disks only (partitions would double count); diskstats counts 512-byte sectors.
+        sample() {
+          awk '$3 ~ /^(nvme[0-9]+n[0-9]+|sd[a-z]+|mmcblk[0-9]+)$/ { a += $6 * 512; b += $10 * 512 }
+               END { printf "%d %d\n", a, b }' /proc/diskstats
+        }
+      fi
+
+      human() { numfmt --to=iec --suffix=B/s --format=%.1f "$1"; }
+
+      emit() {
+        local a=$1 b=$2 level=0 t
+        for t in "''${thresholds[@]}"; do
+          (( a + b >= t )) && level=$(( level + 1 ))
+        done
+        printf '{"text": "%s %s", "class": "level%d", "tooltip": "%s: %s\\n%s: %s"}\n' \
+          "$icon" "''${bars[level]}" "$level" "''${labels[0]}" "$(human "$a")" "''${labels[1]}" "$(human "$b")"
+      }
+
+      emit 0 0
+      read -r prev_a prev_b < <(sample)
+      while sleep "$interval"; do
+        read -r a b < <(sample)
+        emit $(( (a - prev_a) / interval )) $(( (b - prev_b) / interval ))
+        prev_a=$a
+        prev_b=$b
+      done
+    '';
+  };
+
   sunshineUrl = "https://localhost:47990";
   # Waybar refreshes the module when it receives SIGRTMIN+9 (see `signal` below).
   sunshineSignal = 9;
@@ -72,6 +129,8 @@ in
       ];
       modules-center = [ "clock" ];
       modules-right = [
+        "custom/disk-io"
+        "custom/net-throughput"
         "cpu"
         "memory"
         "custom/weather"
@@ -150,6 +209,18 @@ in
         };
         tooltip = true;
         tooltip-format = "Memory: {percentage}%\nUsed: {used} GiB\nAvail: {avail} GiB\nTotal: {total} GiB\nSwap: {swapPercentage}%";
+        on-click = "alacritty -e btm";
+      };
+
+      "custom/net-throughput" = {
+        exec = "${lib.getExe throughput} net";
+        return-type = "json";
+        on-click = "alacritty -e btm";
+      };
+
+      "custom/disk-io" = {
+        exec = "${lib.getExe throughput} disk";
+        return-type = "json";
         on-click = "alacritty -e btm";
       };
 
@@ -369,16 +440,16 @@ in
       }
 
       /* ── Hardware modules ── */
-      #pulseaudio, #network, #bluetooth, #idle_inhibitor, #battery, #memory, #cpu, #custom-weather, #custom-sunshine {
+      #pulseaudio, #network, #bluetooth, #idle_inhibitor, #battery, #memory, #cpu, #custom-weather, #custom-sunshine, #custom-net-throughput, #custom-disk-io {
         padding: 0 10px;
         color: @base05;
       }
 
-      #cpu.warning, #memory.warning {
+      #cpu.warning, #memory.warning, #custom-net-throughput.level6, #custom-disk-io.level6 {
         color: @base0A;
       }
 
-      #cpu.critical, #memory.critical {
+      #cpu.critical, #memory.critical, #custom-net-throughput.level7, #custom-disk-io.level7 {
         color: @base08;
       }
 
