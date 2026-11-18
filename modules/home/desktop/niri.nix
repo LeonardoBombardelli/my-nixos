@@ -11,8 +11,8 @@
       natural-scroll = true;
       dwt = true;
     };
-    input.focus-follows-mouse = { };
-    input.warp-mouse-to-focus = { };
+    input.focus-follows-mouse.enable = true;
+    input.warp-mouse-to-focus.enable = true;
 
     screenshot.path = null;
 
