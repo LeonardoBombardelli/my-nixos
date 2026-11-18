@@ -1,4 +1,8 @@
-{ config, inputs, ... }:
+{
+  config,
+  inputs,
+  ...
+}:
 let
   storageBox = (builtins.fromJSON (builtins.readFile "${inputs.private}/ssh.json")).storageBox;
 in
@@ -60,14 +64,18 @@ in
     user = "root";
   };
 
-  # After resume from suspend the timer fires before Wi-Fi reconnects; retry instead of skipping a day.
   environment.shellAliases = {
     backup-now = "doas systemctl start --no-block restic-backups-haruspex.service && journalctl -u restic-backups-haruspex.service -f --since now";
     backup-list = "doas restic-haruspex snapshots";
   };
 
-  systemd.services.restic-backups-haruspex.serviceConfig = {
-    Restart = "on-failure";
-    RestartSec = "5min";
+  systemd.services.restic-backups-haruspex = {
+    startLimitIntervalSec = 3600;
+    startLimitBurst = 4;
+    onFailure = [ "restic-failure-notify.service" ];
+    serviceConfig = {
+      Restart = "on-failure";
+      RestartSec = "5min";
+    };
   };
 }
