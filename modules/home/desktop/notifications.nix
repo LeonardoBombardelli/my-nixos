@@ -36,7 +36,7 @@ in
       return-type = "json";
       interval = "once";
       signal = waybarSignal;
-      on-click = "makoctl mode -t do-not-disturb && pkill -RTMIN+${toString waybarSignal} waybar";
+      on-click = "makoctl mode -t do-not-disturb && systemctl --user kill --kill-whom=main --signal=SIGRTMIN+${toString waybarSignal} waybar.service";
     };
 
     style = lib.mkAfter ''

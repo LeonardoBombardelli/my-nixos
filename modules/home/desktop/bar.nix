@@ -107,7 +107,7 @@ let
     else
       systemctl --user start sunshine
     fi
-    pkill -RTMIN+${toString sunshineSignal} waybar
+    systemctl --user kill --kill-whom=main --signal=SIGRTMIN+${toString sunshineSignal} waybar.service
   '';
 
 in
@@ -186,7 +186,7 @@ in
           critical = 90;
         };
         tooltip = true;
-        tooltip-format = "CPU: {usage}%\nFreq: {avgFrequency} GHz\nLoad: {load}";
+        tooltip-format = "CPU: {usage}%\nFreq: {avg_frequency} GHz\nLoad: {load}";
         on-click = "alacritty -e btm";
       };
 
