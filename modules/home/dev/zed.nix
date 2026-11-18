@@ -39,7 +39,7 @@
 
         package-version-server = {
           binary = {
-            path = "package-version-server";
+            path = "${pkgs.package-version-server}/bin/package-version-server";
           };
         };
 
