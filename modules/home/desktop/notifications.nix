@@ -42,11 +42,11 @@ in
     style = lib.mkAfter ''
       #custom-notifications {
         padding: 0 10px;
-        color: @base05;
+        color: @base03;
       }
 
       #custom-notifications.dnd {
-        color: @base03;
+        color: @base0A;
       }
     '';
   };

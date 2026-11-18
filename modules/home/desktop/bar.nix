@@ -465,6 +465,10 @@ in
         color: @base08;
       }
 
+      #idle_inhibitor.deactivated {
+        color: @base03;
+      }
+
       #idle_inhibitor.activated {
         color: @base0A;
       }
