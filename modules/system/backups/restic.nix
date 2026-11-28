@@ -23,7 +23,7 @@ in
     publicKey = storageBox.hostKey;
   };
 
-  services.restic.backups.haruspex = {
+  services.restic.backups.user-data = {
     paths = [
       "/home/lbbombardelli/Documents"
       "/home/lbbombardelli/Pictures"
@@ -65,11 +65,11 @@ in
   };
 
   environment.shellAliases = {
-    backup-now = "doas systemctl start --no-block restic-backups-haruspex.service && journalctl -u restic-backups-haruspex.service -f --since now";
-    backup-list = "doas restic-haruspex snapshots";
+    backup-now = "doas systemctl start --no-block restic-backups-user-data.service && journalctl -u restic-backups-user-data.service -f --since now";
+    backup-list = "doas restic-user-data snapshots";
   };
 
-  systemd.services.restic-backups-haruspex = {
+  systemd.services.restic-backups-user-data = {
     startLimitIntervalSec = 3600;
     startLimitBurst = 4;
     onFailure = [ "restic-failure-notify.service" ];
