@@ -72,7 +72,6 @@ in
   systemd.services.restic-backups-user-data = {
     startLimitIntervalSec = 3600;
     startLimitBurst = 4;
-    onFailure = [ "restic-failure-notify.service" ];
     serviceConfig = {
       Restart = "on-failure";
       RestartSec = "5min";
