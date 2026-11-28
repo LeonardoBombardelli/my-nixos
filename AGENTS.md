@@ -1,6 +1,6 @@
 # NixOS Configuration
 
-This repository is a flake-based NixOS and Home Manager configuration for the `haruspex` host on `x86_64-linux`. Version control is handled by `jj` on top of Git (colocated).
+This repository is a flake-based NixOS and Home Manager configuration for multiple hosts on `x86_64-linux`: `haruspex` (notebook, in use) and `thaumaturge` (desktop PC, planned; see `local_context/thaumaturge.md`). Version control is handled by `jj` on top of Git (colocated).
 
 Detailed, machine-specific documentation lives in `local_context/` (gitignored). Start at `local_context/index.md` and read only the file relevant to the task.
 
@@ -8,7 +8,7 @@ Detailed, machine-specific documentation lives in `local_context/` (gitignored).
 
 - Read `flake.nix`, the target host configuration, and relevant module aggregators before editing.
 - Preserve the existing feature-oriented module structure; register new modules in their category's aggregator (`default.nix`).
-- Keep host-specific hardware and filesystem settings in the host configuration.
+- Keep host-specific hardware and filesystem settings in the host configuration. Hardware-specific modules go in a group (e.g. `modules/system/laptop/`) imported from the host; Home Manager follows the system via `osConfig` checks or `my.*` options set in `hosts/<host>/home.nix`.
 - Preserve unrelated working-copy changes and inspect new files before editing.
 - Prefer the smallest focused change.
 - Only add code comments that explain something unintuitive (e.g. why a non-obvious value or ordering is needed) or a step that must be done manually (e.g. a command to run after editing). Don't comment what the code already says.
@@ -31,7 +31,7 @@ New files are only visible to Nix after `jj` snapshots them (any `jj` command, e
 Run the narrowest relevant checks (e.g. `nix-instantiate --parse <file>`), followed by:
 
 - `nix flake check --no-build`
-- `nixos-rebuild dry-build --flake .#haruspex`
+- `nixos-rebuild dry-build --flake .#haruspex` (and every other host defined in `flake.nix`)
 - `jj diff --stat`
 - `jj status`
 
@@ -39,8 +39,9 @@ Report any check that cannot run and why. Review the final diff before finishing
 
 ## Important Paths
 
-- `flake.nix`: flake inputs and the `haruspex` system entry point.
-- `hosts/haruspex/`: host and generated hardware configuration.
+- `flake.nix`: flake inputs and `mkHost`; one `nixosConfigurations.<host> = mkHost "<host>";` line per host.
+- `hosts/<host>/`: per-host `configuration.nix` (system), `home.nix` (Home Manager: `home.stateVersion`, `my.*` options) and generated `hardware-configuration.nix`.
+- `modules/system/laptop/`: notebook-only system modules, imported only by notebook hosts.
 - `modules/system/`: NixOS system modules.
 - `modules/home/`: Home Manager modules.
 - `assets/`: wallpaper used by Stylix.
