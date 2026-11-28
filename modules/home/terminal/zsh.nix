@@ -39,9 +39,9 @@
     };
 
     shellAliases = {
-      nrs = "nixos-rebuild switch --flake .#haruspex --elevate run0";
-      nrt = "nixos-rebuild test --flake .#haruspex --elevate run0";
-      nrb = "nixos-rebuild build --flake .#haruspex";
+      nrs = "nixos-rebuild switch --flake . --elevate run0";
+      nrt = "nixos-rebuild test --flake . --elevate run0";
+      nrb = "nixos-rebuild build --flake .";
       flake-update = "nix flake update";
       nix-gc = "doas nix-collect-garbage -d";
       nix-clean = "doas nix-collect-garbage --delete-older-than 7d";
