@@ -1,4 +1,9 @@
-{ pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 let
   niri = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.niri-stable;
 in
@@ -9,16 +14,16 @@ in
     enable = true;
     timeouts = [
       {
-        timeout = 300;
+        timeout = config.my.idle.lockAfter;
         command = "${pkgs.swaylock}/bin/swaylock -f";
       }
       {
-        timeout = 360;
+        timeout = config.my.idle.screenOffAfter;
         command = "${niri}/bin/niri msg action power-off-monitors";
         resumeCommand = "${niri}/bin/niri msg action power-on-monitors";
       }
       {
-        timeout = 1800;
+        timeout = config.my.idle.suspendAfter;
         command = "systemctl suspend";
       }
     ];

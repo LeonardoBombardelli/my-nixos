@@ -136,13 +136,15 @@ in
         "custom/weather"
         "pulseaudio"
         "network"
-        "bluetooth"
       ]
+      ++ lib.optional osConfig.hardware.bluetooth.enable "bluetooth"
       ++ lib.optional osConfig.services.sunshine.enable "custom/sunshine"
       ++ [
         "custom/notifications"
         "idle_inhibitor"
-        "battery"
+      ]
+      ++ lib.optional config.my.laptop "battery"
+      ++ [
         "tray"
         "custom/logout"
       ];
@@ -552,10 +554,10 @@ in
     '';
   };
 
-  home.packages = with pkgs; [
-    pavucontrol
-    networkmanagerapplet
-    blueman
-    wttrbar
-  ];
+  home.packages = [
+    pkgs.pavucontrol
+    pkgs.networkmanagerapplet
+  ]
+  ++ lib.optional osConfig.hardware.bluetooth.enable pkgs.blueman
+  ++ [ pkgs.wttrbar ];
 }

@@ -1,5 +1,10 @@
-{ pkgs, ... }:
 {
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+lib.mkIf config.my.laptop {
   home.packages = with pkgs; [
     poweralertd
   ];
