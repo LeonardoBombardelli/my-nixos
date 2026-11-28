@@ -40,35 +40,41 @@
     }:
     let
       system = "x86_64-linux";
-      hostname = "haruspex";
+
+      mkHost =
+        hostname:
+        nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = { inherit inputs; };
+
+          modules = [
+            ./hosts/${hostname}/configuration.nix
+
+            inputs.stylix.nixosModules.stylix
+            inputs.agenix.nixosModules.default
+
+            home-manager.nixosModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.users.lbbombardelli = {
+                imports = [
+                  ./modules/home/default.nix
+                  ./hosts/${hostname}/home.nix
+                  inputs.niri.homeModules.niri
+                  inputs.nixcord.homeModules.nixcord
+                ];
+              };
+              home-manager.extraSpecialArgs = { inherit inputs; };
+            }
+          ];
+        };
     in
     {
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
 
-      nixosConfigurations.${hostname} = nixpkgs.lib.nixosSystem {
-        inherit system;
-        specialArgs = { inherit inputs; };
-
-        modules = [
-          ./hosts/${hostname}/configuration.nix
-
-          inputs.stylix.nixosModules.stylix
-          inputs.agenix.nixosModules.default
-
-          home-manager.nixosModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.users.lbbombardelli = {
-              imports = [
-                ./modules/home/default.nix
-                inputs.niri.homeModules.niri
-                inputs.nixcord.homeModules.nixcord
-              ];
-            };
-            home-manager.extraSpecialArgs = { inherit inputs; };
-          }
-        ];
+      nixosConfigurations = {
+        haruspex = mkHost "haruspex";
       };
     };
 }
