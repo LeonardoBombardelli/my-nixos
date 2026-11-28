@@ -8,6 +8,7 @@
   imports = [
     ./hardware-configuration.nix
     ../../modules/system
+    ../../modules/system/laptop
   ];
 
   boot.loader.systemd-boot.enable = true;

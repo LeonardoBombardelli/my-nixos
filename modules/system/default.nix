@@ -3,23 +3,19 @@
   imports = [
     ./nix.nix
     ./niri.nix
-    ./bluetooth.nix
     ./networking.nix
     ./audio.nix
     ./media-mount.nix
-    ./power.nix
     ./xdg-portals.nix
     ./greetd.nix
-    ./fprintd.nix
     ./fonts.nix
     ./stylix.nix
     ./users.nix
-    ./nvidia_notebook.nix
+    ./nvidia.nix
     ./steam.nix
     ./appimage.nix
     ./podman.nix
     ./tailscale.nix
-    ./kismet.nix
     ./sunshine.nix
     ./sysctl-hardening.nix
     ./coredump.nix
