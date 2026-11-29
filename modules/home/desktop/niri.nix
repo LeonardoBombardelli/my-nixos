@@ -96,6 +96,8 @@
       "Mod+Ctrl+Down".action.focus-monitor-down = { };
       "Mod+Ctrl+Up".action.focus-monitor-up = { };
       "Mod+Ctrl+Right".action.focus-monitor-right = { };
+      "Mod+Alt+Left".action.move-window-to-monitor-left = { };
+      "Mod+Alt+Right".action.move-window-to-monitor-right = { };
 
       "Mod+Page_Down".action.focus-workspace-down = { };
       "Mod+Page_Up".action.focus-workspace-up = { };
