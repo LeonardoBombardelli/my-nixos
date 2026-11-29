@@ -16,6 +16,19 @@
     size = 16;
   };
 
+  # Data drives formatted with `mkfs.ext4 -L ssd` / `-L hdd`; nofail keeps boot going if one is missing.
+  fileSystems."/mnt/ssd" = {
+    device = "/dev/disk/by-label/ssd";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
+
+  fileSystems."/mnt/hdd" = {
+    device = "/dev/disk/by-label/hdd";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
+
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
