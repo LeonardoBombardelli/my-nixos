@@ -1,6 +1,11 @@
-{ ... }:
+{ config, lib, ... }:
 {
   programs.niri.settings = {
+    # niri-flake does not pick up Stylix's cursor on its own.
+    cursor = lib.mkIf (config.stylix.cursor != null) {
+      theme = config.stylix.cursor.name;
+      size = config.stylix.cursor.size;
+    };
     prefer-no-csd = true;
     input.keyboard.xkb = {
       layout = "br";
