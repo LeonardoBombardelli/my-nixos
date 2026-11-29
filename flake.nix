@@ -75,6 +75,7 @@
 
       nixosConfigurations = {
         haruspex = mkHost "haruspex";
+        thaumaturge = mkHost "thaumaturge";
       };
     };
 }
