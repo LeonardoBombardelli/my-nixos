@@ -129,6 +129,7 @@ in
       ];
       modules-center = [ "clock" ];
       modules-right = [
+        "niri/language"
         "custom/disk-io"
         "custom/net-throughput"
         "cpu"
@@ -159,6 +160,10 @@ in
           urgent = "!";
           empty = "·";
         };
+      };
+
+      "niri/language" = {
+        format = "󰌌 {short}";
       };
 
       "niri/window" = {
@@ -442,7 +447,7 @@ in
       }
 
       /* ── Hardware modules ── */
-      #pulseaudio, #network, #bluetooth, #idle_inhibitor, #battery, #memory, #cpu, #custom-weather, #custom-sunshine, #custom-net-throughput, #custom-disk-io {
+      #language, #pulseaudio, #network, #bluetooth, #idle_inhibitor, #battery, #memory, #cpu, #custom-weather, #custom-sunshine, #custom-net-throughput, #custom-disk-io {
         padding: 0 10px;
         color: @base05;
       }

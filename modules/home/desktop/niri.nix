@@ -8,7 +8,7 @@
     };
     prefer-no-csd = true;
     input.keyboard.xkb = {
-      layout = "br";
+      layout = "br,us";
       # variant = "";
     };
     input.touchpad = {
@@ -64,6 +64,7 @@
 
     binds = {
       "Mod+H".action.show-hotkey-overlay = { };
+      "Mod+Space".action.switch-layout = "next";
 
       "Mod+T".action.spawn = "alacritty";
       "Mod+D".action.spawn = "fuzzel";
