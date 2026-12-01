@@ -11,9 +11,6 @@
     ../../modules/system/laptop
   ];
 
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-
   networking.hostName = "haruspex";
 
   time.timeZone = "America/Sao_Paulo";

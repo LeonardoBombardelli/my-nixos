@@ -3,6 +3,7 @@
   imports = [
     ./options.nix
     ./nix.nix
+    ./boot.nix
     ./niri.nix
     ./networking.nix
     ./audio.nix
