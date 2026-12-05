@@ -30,6 +30,19 @@
       ];
     };
 
+    # Replaces bureau's RPROMPT; must run after oh-my-zsh is sourced (initContent's default order is later).
+    initContent = ''
+      bureau_vcs_prompt() {
+        local info
+        if info=$(jj_prompt_template 'separate(" ", change_id.shortest(4), if(bookmarks, bookmarks, parents.map(|p| p.bookmarks()).join(" ")), if(conflict, "conflict"), if(empty, "empty"))'); then
+          echo "[%{$fg_bold[magenta]%}jj%{$reset_color%} %{$fg_bold[white]%}''${info}%{$reset_color%}]"
+        else
+          bureau_git_prompt
+        fi
+      }
+      RPROMPT='$(nvm_prompt_info) $(bureau_vcs_prompt)'
+    '';
+
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
