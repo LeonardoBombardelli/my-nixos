@@ -16,7 +16,7 @@
       natural-scroll = true;
       dwt = true;
     };
-    input.focus-follows-mouse.enable = config.my.laptop;
+    input.focus-follows-mouse.enable = false;
     input.warp-mouse-to-focus.enable = true;
 
     screenshot.path = null;
