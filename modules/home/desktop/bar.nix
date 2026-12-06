@@ -393,7 +393,7 @@ in
       * {
         border: none;
         border-radius: 0;
-        font-family: "JetBrains Mono Nerd Font", "Symbols Nerd Font", monospace;
+        font-family: "${config.stylix.fonts.monospace.name}", monospace;
         font-size: 13px;
         min-height: 0;
       }
@@ -542,7 +542,7 @@ in
       /* --- Weather button --- */
 
       #custom-weather {
-        font-family: "JetBrains Mono Nerd Font";
+        font-family: "${config.stylix.fonts.monospace.name}";
         padding: 0 16px;
       }
 

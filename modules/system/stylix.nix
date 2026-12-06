@@ -10,8 +10,8 @@
 
     fonts = {
       monospace = {
-        package = pkgs.nerd-fonts.jetbrains-mono;
-        name = "JetBrains Mono Nerd Font";
+        package = pkgs.nerd-fonts.commit-mono;
+        name = "CommitMono Nerd Font";
       };
       sansSerif = {
         package = pkgs.inter;

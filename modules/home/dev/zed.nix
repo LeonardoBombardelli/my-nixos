@@ -30,6 +30,13 @@
 
       format_on_save = "on";
 
+      # Commit Mono's ligatures are off by default: ss01 = <= != ===, ss02 = arrows.
+      buffer_font_features = {
+        calt = true;
+        ss01 = true;
+        ss02 = true;
+      };
+
       lsp = {
         nix = {
           binary = {
