@@ -92,5 +92,8 @@
     wl-clipboard
     audit
     nix-index
+    unzip
+    _7zz
+    unar
   ];
 }
