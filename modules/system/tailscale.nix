@@ -4,8 +4,9 @@ let
 in
 {
   services.tailscale = {
-    enable = false;
+    enable = true;
     openFirewall = true;
+    extraSetFlags = [ "--accept-dns=false" ];
   };
 
   networking.firewall.trustedInterfaces = lib.mkIf cfg.enable [ cfg.interfaceName ];
