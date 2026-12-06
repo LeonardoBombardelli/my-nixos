@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ config, inputs, ... }:
 
 let
   emailSecrets = builtins.fromJSON (builtins.readFile "${inputs.private}/email.json");
@@ -9,7 +9,7 @@ in
 {
   programs.thunderbird = {
     enable = true;
-    profiles.lbbombardelli = {
+    profiles.${config.home.username} = {
       isDefault = true;
     };
   };
@@ -29,7 +29,7 @@ in
       };
 
       thunderbird.enable = true;
-      thunderbird.profiles = [ "lbbombardelli" ];
+      thunderbird.profiles = [ config.home.username ];
     };
   };
 }

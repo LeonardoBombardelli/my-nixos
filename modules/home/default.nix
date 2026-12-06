@@ -1,7 +1,6 @@
 { ... }:
 {
   imports = [
-    ./home.nix
     ./options.nix
     ./apps/default.nix
     ./desktop/default.nix

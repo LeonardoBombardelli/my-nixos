@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 {
   security.sudo.enable = false;
 
@@ -7,7 +7,7 @@
 
     extraRules = [
       {
-        users = [ "lbbombardelli" ];
+        users = [ config.my.user ];
         persist = true;
       }
     ];

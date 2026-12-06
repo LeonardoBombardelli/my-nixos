@@ -4,6 +4,7 @@
   ...
 }:
 let
+  home = config.users.users.${config.my.user}.home;
   storageBox = (builtins.fromJSON (builtins.readFile "${inputs.private}/ssh.json")).storageBox;
 in
 {
@@ -25,11 +26,11 @@ in
 
   services.restic.backups.user-data = {
     paths = [
-      "/home/lbbombardelli/Documents"
-      "/home/lbbombardelli/Pictures"
-      "/home/lbbombardelli/Zotero"
-      "/home/lbbombardelli/nixos"
-      "/home/lbbombardelli/nixos-private"
+      "${home}/Documents"
+      "${home}/Pictures"
+      "${home}/Zotero"
+      "${home}/nixos"
+      "${home}/nixos-private"
     ];
 
     exclude = [
