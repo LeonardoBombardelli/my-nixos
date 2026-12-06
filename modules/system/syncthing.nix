@@ -35,9 +35,9 @@ in
         crashReportingEnabled = false;
       };
 
-      devices = lib.mapAttrs (_: d: {
-        inherit (d) id;
-        addresses = [ "tcp://${d.address}:22000" ];
+      devices = lib.mapAttrs (host: id: {
+        inherit id;
+        addresses = [ "tcp://${host}:22000" ];
       }) devices;
 
       folders = {
