@@ -55,9 +55,6 @@ in
         pictures = folder "Pictures";
         music = folder "Music";
         videos = folder "Videos";
-        nixos-private = folder "nixos-private" // {
-          versioning = null;
-        };
       };
     };
   };
