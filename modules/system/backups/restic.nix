@@ -40,6 +40,7 @@ in
       "__pycache__"
       "__marimo__"
       ".ruff_cache"
+      ".stversions"
     ];
 
     extraBackupArgs = [ "--exclude-caches" ];

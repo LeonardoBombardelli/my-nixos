@@ -1,6 +1,7 @@
 { ... }:
 {
   imports = [
+    ./options.nix
     ./nix.nix
     ./niri.nix
     ./networking.nix
@@ -16,6 +17,7 @@
     ./appimage.nix
     ./podman.nix
     ./tailscale.nix
+    ./syncthing.nix
     ./sunshine.nix
     ./sysctl-hardening.nix
     ./coredump.nix

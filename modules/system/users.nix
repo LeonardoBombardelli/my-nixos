@@ -1,6 +1,8 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
-  users.users.lbbombardelli = {
+  my.user = "lbbombardelli";
+
+  users.users.${config.my.user} = {
     isNormalUser = true;
     description = "Leonardo Bombardelli";
     shell = pkgs.zsh;
