@@ -40,7 +40,13 @@
           bureau_git_prompt
         fi
       }
-      RPROMPT='$(nvm_prompt_info) $(bureau_vcs_prompt)'
+      bureau_env_prompt() {
+        [[ -n $DIRENV_DIR ]] || return
+        local label=direnv dir=''${''${DIRENV_DIR#-}:t}
+        [[ -n $DEVENV_ROOT ]] && label=devenv
+        echo "[%{$fg_bold[cyan]%}''${label}%{$reset_color%} ''${dir//\%/%%}]"
+      }
+      RPROMPT='$(nvm_prompt_info) $(bureau_env_prompt) $(bureau_vcs_prompt)'
     '';
 
     autosuggestion.enable = true;
