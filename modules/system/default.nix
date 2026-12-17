@@ -19,6 +19,7 @@
     ./podman.nix
     ./tailscale.nix
     ./syncthing.nix
+    ./ssh.nix
     ./sunshine.nix
     ./sysctl-hardening.nix
     ./coredump.nix
